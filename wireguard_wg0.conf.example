@@ -1,0 +1,14 @@
+# WireGuard Lab VPN Gateway Template (/etc/wireguard/wg0.conf)
+# Replace <SERVER_PRIVATE_KEY> and <CLIENT_PUBLIC_KEY> with keys generated via `wg genkey | tee privatekey | wg pubkey > publickey`
+
+[Interface]
+Address = 10.10.0.1/24
+ListenPort = 51820
+PrivateKey = <SERVER_PRIVATE_KEY>
+PostUp = iptables -A FORWARD -i wg0 -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+PostDown = iptables -D FORWARD -i wg0 -j ACCEPT; iptables -t nat -D POSTROUTING -o eth0 -j MASQUERADE
+
+[Peer]
+# Analyst Laptop Peer
+PublicKey = <CLIENT_PUBLIC_KEY>
+AllowedIPs = 10.10.0.2/32

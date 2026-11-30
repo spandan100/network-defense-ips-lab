@@ -1,0 +1,11 @@
+{
+  "port_scan_threshold": 5,
+  "syn_burst_threshold": 6,
+  "blocked_ports": [23, 445, 4444, 6667],
+  "cleartext_patterns": [
+    "password=",
+    "passwd=",
+    "Authorization: Basic",
+    "api_key="
+  ]
+}
